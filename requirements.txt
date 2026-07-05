@@ -4,3 +4,4 @@ openai-agents
 requests
 pydantic
 gradio
+spaces
