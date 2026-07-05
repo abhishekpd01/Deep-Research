@@ -1,5 +1,5 @@
 ---
-title: Deep Research Agent
+title: deep-research-agent
 sdk: docker
 ---
 # Deep Research
