@@ -1,3 +1,9 @@
+---
+title: Deep_Research
+app_file: app.py
+sdk: gradio
+sdk_version: 6.19.0
+---
 # Deep Research
 
 A Gradio app that runs an AI-powered research workflow using OpenAI agents.
