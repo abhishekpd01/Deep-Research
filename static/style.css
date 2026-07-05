@@ -1,0 +1,19 @@
+body {
+    background: #0f172a;
+}
+
+.gradio-container {
+    max-width: 1200px !important;
+}
+
+h1 {
+    text-align: center;
+}
+
+button {
+    border-radius: 12px !important;
+}
+
+textarea {
+    border-radius: 10px !important;
+}

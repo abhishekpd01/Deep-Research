@@ -1,5 +1,5 @@
 from config import Agent, MODEL_NAME, trace, Runner
-from search import tasks
+from .search import tasks
 from models.schema import ReportData
 
 async def writer_agent_workflow(input_message=tasks):

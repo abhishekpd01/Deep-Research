@@ -1,5 +1,5 @@
 from config import HOW_MANY_SEARCHES, Agent, Runner, trace, MODEL_NAME
-from search import tasks
+from .search import tasks
 from models.schema import WebSearchPlan
 
 async def planner_agent_workflow(query: str = tasks):

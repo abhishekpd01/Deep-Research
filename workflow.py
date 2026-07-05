@@ -1,11 +1,11 @@
 import asyncio
 from models.schema import WebSearchItem, ReportData
-from config import trace
+from config import EMAIL_ADDRESS, EMAIL_PASSWORD, EMAIL_SMTP_SERVER, trace
 
-from agents.planner import planner_agent_workflow
-from agents.email import email_agent_workflow
-from agents.search import search_agent_workflow
-from agents.writer import writer_agent_workflow
+from agent_modules.planner import planner_agent_workflow
+from agent_modules.email import email_agent_workflow
+from agent_modules.search import search_agent_workflow
+from agent_modules.writer import writer_agent_workflow
 
 async def run_searches(query: str):
     print("Planning Search......")
@@ -36,14 +36,18 @@ async def send_report_email(report: ReportData):
     return result
 
 """FINAL CALLING"""
-async def run_workflow():
-    query ="Most popular AI Agent frameworks in 2026"
-
+async def run_workflow(query: str):
     with trace("Research trace"):
-        print("Starting research...")
+        print(f"Starting research for: {query}")
         search_results = await run_searches(query)
         report = await write_report(query, search_results)
-        await send_report_email(report)  
-        print("Hooray!")
 
-# asyncio.run(run_workflow())
+        if EMAIL_ADDRESS and EMAIL_PASSWORD and EMAIL_SMTP_SERVER:
+            await send_report_email(report)
+        else:
+            print("Skipping email step: email credentials are not configured")
+
+        print("Research complete")
+        return report
+
+# asyncio.run(run_workflow("Most popular AI Agent frameworks in 2026"))
